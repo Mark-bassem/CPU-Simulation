@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CPU Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Simple CPU Simulation</h1>
+      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+        <div style="color:var(--muted)">Write a program in Assembly language, then click "Assemble" and then "Run" or "Step"</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <label for="speed">Speed:</label>
+          <input id="speed" type="range" min="100" max="2000" step="100" value="600" title="Operating speed">
+        </div>
+      </div>
+
+      <textarea id="editor" spellcheck="false" title="Program editor - Write Assembly code here" placeholder="Enter your program here">; Example:
+        ; Calculates 5+7 and stores the result in MEM[0]
+        MOV R1, 5
+        MOV R2, 7
+        ADD R1, R2
+        STORE R1, 0
+        OUT R1
+        HLT
+      </textarea>
+
+      <div class="controls">
+        <button id="assemble">Assemble</button>
+        <button id="run">Run</button>
+        <button id="step" class="ghost small">Step</button>
+        <button id="reset" class="ghost">Reset</button>
+        <button id="sample" class="ghost">Sample Program</button>
+        <button id="clearMem" class="ghost">Clear Memory</button>
+      </div>
+
+      <div class="footer">Quick Instructions: <span style="color:var(--muted)">MOV reg, val | LOAD reg, addr | STORE reg, addr | ADD r1, r2 | SUB r1, r2 | JMP label/num | JZ label/num | OUT reg | HLT</span></div>
+    </div>
+
+    <div class="card panel">
+      <div class="status" id="status">Status: Ready — Not Assembled</div>
+
+      <div class="regs">
+        <div class="reg"><div>PC</div><div id="PC">0</div></div>
+        <div class="reg"><div>IR</div><div id="IR">—</div></div>
+        <div class="reg"><div>ZF</div><div id="ZF">0</div></div>
+        <div class="reg"><div>OUT</div><div id="OUT">—</div></div>
+
+        <div class="reg"><div>R0</div><div id="R0">0</div></div>
+        <div class="reg"><div>R1</div><div id="R1">0</div></div>
+        <div class="reg"><div>R2</div><div id="R2">0</div></div>
+        <div class="reg"><div>R3</div><div id="R3">0</div></div>
+      </div>
+
+      <div style="margin-top:8px">
+        <label>Memory (first 64 cells)</label>
+        <div class="mem"><table id="memTable">
+          <thead><tr><th>Addr</th><th>Value</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center;justify-content:space-between">
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="editMem" class="small ghost">Edit</button>
+          <button id="saveMem" class="small ghost">Save</button>
+        </div>
+        <div style="font-size:13px;color:var(--muted)">PC = Program Counter</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
